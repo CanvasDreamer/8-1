@@ -1284,6 +1284,64 @@ body.dark .delete-btn:hover {
     background: #2c4a2c;
     color: white;
 }
+
+/* Стили для индикатора заказов */
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border: 2px solid;
+    background: white; /* Цвет фона внутри */
+    transition: all 0.3s ease;
+}
+
+/* Когда заказы открыты */
+.status-open {
+    color: #4a6b3f;
+    border-color: #4a6b3f;
+    box-shadow: 0 4px 15px rgba(74, 107, 63, 0.2);
+}
+
+.status-open::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background-color: #4a6b3f;
+    border-radius: 50%;
+    margin-right: 12px;
+    box-shadow: 0 0 8px #4a6b3f;
+    animation: status-pulse 2s infinite;
+}
+
+/* Когда заказы закрыты */
+.status-closed {
+    color: #b22222;
+    border-color: #b22222;
+    box-shadow: 0 4px 15px rgba(178, 34, 34, 0.2);
+}
+
+.status-closed::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background-color: #b22222;
+    border-radius: 50%;
+    margin-right: 12px;
+}
+
+@keyframes status-pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 107, 63, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(74, 107, 63, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 107, 63, 0); }
+}
+
+/* Для темной темы */
+body.dark .status-indicator {
+    background: #2a2a2a;
+}
     </style>
 </head>
 <body>
@@ -1821,6 +1879,27 @@ body.dark .delete-btn:hover {
                 </div>
             </div>
         </section>
+
+        <section id="commissions" class="section active" style="margin-bottom: 50px;">
+            <div class="welcome-block" style="border: 2px dashed #4a6b3f; background: rgba(245, 233, 216, 0.5); padding: 30px; border-radius: 15px; text-align: center;">
+                <h2 style="font-size: 2.5rem; color:#4a6b3f; margin-bottom: 20px;">🎨 Заказать арт / Прайс</h2>
+                
+                <div class="commission-status-container" style="margin-bottom: 25px;">
+                    <div id="comm-status" class="status-indicator status-open">
+                        Слоты свободны
+                    </div>
+                </div>
+        
+                <p class="welcome-text" style="font-size: 1.2rem; color: #6b4f3a;">
+                    Хотите персональный арт? Ознакомьтесь со статусом заказов выше.<br>
+                    Для обсуждения деталей и цены пишите в Telegram!
+                </p>
+            </div>
+        </section>
+        
+        <section id="contacts" class="section">
+            <h2 style="font-size: 2.5rem; color:#4a6b3f;">🥔 Связаться с Картошкой</h2>
+            ...
 
         <!-- Секция: Контакты -->
         <section id="contacts" class="section">
@@ -2922,6 +3001,19 @@ function checkCreepySign() {
             
             setTimeout(() => drop.remove(), 5000);
         }
+
+        function toggleStatus() {
+    const statusEl = document.getElementById('comm-status');
+    if (statusEl.classList.contains('status-open')) {
+        statusEl.classList.remove('status-open');
+        statusEl.classList.add('status-closed');
+        statusEl.innerText = 'Заказы закрыты';
+    } else {
+        statusEl.classList.remove('status-closed');
+        statusEl.classList.add('status-open');
+        statusEl.innerText = 'Слоты свободны';
+    }
+}
     </script>
     <!-- СКРЫТОЕ ПОЗДРАВЛЕНИЕ (появится после кликов) -->
 <div id="march8-surprise" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(20, 0, 20, 0.95); z-index: 9999; overflow-y: auto;" onclick="closeSurprise(event)">
